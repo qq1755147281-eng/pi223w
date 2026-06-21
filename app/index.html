@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>待办事项 · Todo App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">我的待办</h1>
+      <p class="app-subtitle">专注当下，逐个击破</p>
+    </header>
+
+    <main class="app-main">
+      <section class="input-section">
+        <form id="todo-form" class="todo-form" autocomplete="off">
+          <input
+            id="todo-input"
+            type="text"
+            class="todo-input"
+            placeholder="添加一项新任务，按回车确认..."
+            maxlength="200"
+            required
+          />
+          <button type="submit" class="add-btn" aria-label="添加">
+            <span class="plus-icon">+</span>
+            <span class="add-btn-text">添加</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="stats-section">
+        <div class="stats-group">
+          <div class="stat">
+            <span class="stat-label">总计</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+          <div class="stat stat-active">
+            <span class="stat-label">待办</span>
+            <span class="stat-value" id="stat-active">0</span>
+          </div>
+          <div class="stat stat-done">
+            <span class="stat-label">已完成</span>
+            <span class="stat-value" id="stat-done">0</span>
+          </div>
+        </div>
+
+        <div class="filter-group" role="tablist" aria-label="筛选">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">未完成</button>
+          <button class="filter-btn" data-filter="done" role="tab" aria-selected="false">已完成</button>
+        </div>
+      </section>
+
+      <section class="list-section">
+        <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">📝</div>
+          <p class="empty-title">暂无任务</p>
+          <p class="empty-desc">添加你的第一项待办，开始高效的一天吧！</p>
+        </div>
+      </section>
+
+      <section class="actions-section">
+        <button id="clear-done-btn" class="ghost-btn" type="button">
+          清空已完成
+        </button>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>数据自动保存在本地浏览器中</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
